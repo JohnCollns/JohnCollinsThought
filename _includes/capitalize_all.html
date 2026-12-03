@@ -1,7 +1,7 @@
-<!-- 
+{%- comment -%} <!--
 Example usage:
 {% include capitalize_all.html text=string_var %}
--->
+-->  {%- endcomment -%}
 
 {%- assign result = "" -%}
 {%- assign words = include.text | split: " " -%}
