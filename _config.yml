@@ -29,12 +29,22 @@ theme: minima
 plugins:
   - jekyll-feed
 
+# collections:
+#   tags:
+#     output: true
+#     permalink: tag/:title/
+
 defaults:
   - scope:
       path: ""
       type: "posts"
     values:
       layout: "JTC-post"
+  - scope:
+      path: ""
+      type: tags
+    values:
+      layout: tag
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list

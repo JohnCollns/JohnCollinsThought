@@ -31,4 +31,24 @@ layout: default
     <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
   {%- endif -%}
 
+  Posts by Tags: <br>
+  {% for tag in site.tags %}
+    {%- comment -%} tag is a pair, tag[0] is the name, tag[1] is the list of posts. {%- endcomment -%}
+    {% assign tag_name = tag[0] %}
+    <li>{% include capitalize_all.html text=tag_name %}</li>
+    <ul>
+    {% assign posts_of_tag = site.posts | where_exp:"item", "item.tags contains tag_name" %}
+    {% for post in posts_of_tag %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+    </ul>
+  {% endfor %}
+
+  {% assign results = site.posts | where_exp: "p", "p.tags contains 'jekyll'" | where_exp: "p", "p.tags contains 'tutorial'" %}
+  <ul>
+  {% for post in results %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+  </ul>
+
 </div>

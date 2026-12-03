@@ -1,0 +1,14 @@
+<!-- 
+Example usage:
+{% include capitalize_all.html text=string_var %}
+-->
+
+{%- assign result = "" -%}
+{%- assign words = include.text | split: " " -%}
+{%- for word in words -%}
+  {%- assign first = word | slice: 0 | upcase -%}
+  {%- assign rest = word | slice: 1, word.size -%}
+  {%- assign result = result | append: first | append: rest -%}
+  {%- unless forloop.last -%}{%- assign result = result | append: " " -%}{%- endunless -%}
+{%- endfor -%}
+{{- result -}}

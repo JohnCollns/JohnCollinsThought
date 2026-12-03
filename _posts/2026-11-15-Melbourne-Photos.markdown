@@ -1,6 +1,8 @@
 ---
 layout: post
 # categories: photography
+tags: [photography, melbourne, australia]
+# tags: photography
 ---
 Here are my best photos from Melbourne
 
