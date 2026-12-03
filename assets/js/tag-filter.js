@@ -1,0 +1,45 @@
+(function () {
+  if (window.__tagFilterLoaded) return; // safe if the include is used twice
+  window.__tagFilterLoaded = true;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.tag-filter').forEach(init);
+  });
+
+  async function init(root) {
+    const posts = await (await fetch(root.dataset.index)).json();
+    const controls = root.querySelector('.tag-filter__controls');
+    const results = root.querySelector('.tag-filter__results');
+    const selected = new Set();
+
+    const allTags = [...new Set(posts.flatMap(p => p.tags || []))].sort();
+
+    allTags.forEach(tag => {
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.addEventListener('change', () => {
+        box.checked ? selected.add(tag) : selected.delete(tag);
+        render();
+      });
+      label.append(box, ' ' + tag + ' ');
+      controls.appendChild(label);
+    });
+
+    function render() {
+      const matches = posts.filter(p =>
+        [...selected].every(t => (p.tags || []).includes(t)) // AND logic
+      );
+      results.replaceChildren(...matches.map(p => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = p.url;
+        a.textContent = p.title;
+        li.append(a, ` (${p.date})`);
+        return li;
+      }));
+    }
+
+    render();
+  }
+})();
