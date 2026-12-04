@@ -1,0 +1,30 @@
+---
+---
+
+// Override Minima variables BEFORE the import
+// $brand-color: #d9534f;
+// $base-font-family: "Georgia", serif;
+$content-width: 950px;
+
+// My style defined variables
+$inside-bg-colour: #ffffff;
+$outside-bg-colour: #f0f0f0;
+
+@import "minima";
+
+// Custom CSS goes AFTER the import
+.site-header {
+  border-top: 5px solid $brand-color;
+}
+
+body {
+  background-color: $outside-bg-colour;   // the outside colour
+}
+
+.page-frame {
+  max-width: $content-width;
+  margin: 0 auto;
+  background-color: $inside-bg-colour;   // the centre strip colour
+  min-height: 100vh;           // strip runs full height even on short pages
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);  // optional subtle edge
+}
