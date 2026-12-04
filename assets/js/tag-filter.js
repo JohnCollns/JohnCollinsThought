@@ -66,7 +66,7 @@
         const bViable = potentialMatches.length > 0;
         // Update the colour of this tag's button. 
         tagButtonMap.get(tag).className = bViable ? 'btn btn-primary' : 'btn btn-secondary';
-        console.log(" " + tag + " is viable with current selection: " + String(bViable));
+        // console.log(" " + tag + " is viable with current selection: " + String(bViable));
 
         if (!selected.has(tag))
           testSelection.delete(tag);
@@ -77,6 +77,11 @@
       const matches = posts.filter(p =>
         [...selected].every(t => (p.tags || []).includes(t)) // AND logic
       );
+      matches.sort((a, b) => b.date.localeCompare(a.date));
+
+      // TODO: 
+      // - Display number of items
+
       results.replaceChildren(...matches.map(p => {
         const li = document.createElement('li');
         const a = document.createElement('a');
