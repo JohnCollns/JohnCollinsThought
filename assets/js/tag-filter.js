@@ -55,36 +55,22 @@
 
     // Determine which tags, which if selected, would result in 0 matches, and grey them out. 
     function calculateViableTags() {
-      // console.log("calculateViableTags start. selected size: " + selected.size);
-      // All tags which are not in selected.
-      const unusedTagsSet = new Set();
-      sortedTags.forEach( function(tagCountPair)  // there must be a way to one-line this whole loop. 
-      {
-        if (!selected.has(tagCountPair[0]))
-        {
-          // console.log("adding " + tagCountPair[0] + " to unusedTagsSet");
-          unusedTagsSet.add(tagCountPair[0]);
-        }
-      });
-
-      // Test unused tags. 
       const testSelection = new Set(selected);
-      for (const tagPair of unusedTagsSet.entries()) {
-        // I have no idea why this is necessary. Above I add a single string tag to the set, 
-        // then when I get it out here it is a pair of itself twice. Cursed!
-        const tag = tagPair[0]; 
+      sortedTags.forEach( function(tagCountPair) {
+        const tag = tagCountPair[0]; 
         testSelection.add(tag);
         const potentialMatches = posts.filter(p =>
           [...testSelection].every(t => (p.tags || []).includes(t)) // AND logic
         );
-
+        
         const bViable = potentialMatches.length > 0;
         // Update the colour of this tag's button. 
         tagButtonMap.get(tag).className = bViable ? 'btn btn-primary' : 'btn btn-secondary';
-        //console.log(tag + " is viable with current selection: " + String(bViable));
+        console.log(" " + tag + " is viable with current selection: " + String(bViable));
 
-        testSelection.delete(tag);
-      }
+        if (!selected.has(tag))
+          testSelection.delete(tag);
+      });
     }
 
     function render() {
