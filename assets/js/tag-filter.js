@@ -1,3 +1,4 @@
+// import { startCase } from 'lodash';
 (function () {
   if (window.__tagFilterLoaded) return; // safe if the include is used twice
   window.__tagFilterLoaded = true;
@@ -14,16 +15,35 @@
 
     const allTags = [...new Set(posts.flatMap(p => p.tags || []))].sort();
 
+    // allTags.forEach(tag => {
+    //   const label = document.createElement('label');
+    //   const box = document.createElement('input');
+    //   box.type = 'checkbox';
+    //   box.addEventListener('change', () => {
+    //     box.checked ? selected.add(tag) : selected.delete(tag);
+    //     render();
+    //   });
+    //   label.append(box, ' ' + tag + ' pen ');
+    //   controls.appendChild(label);
+    // });
+
     allTags.forEach(tag => {
-      const label = document.createElement('label');
-      const box = document.createElement('input');
-      box.type = 'checkbox';
-      box.addEventListener('change', () => {
-        box.checked ? selected.add(tag) : selected.delete(tag);
-        render();
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-primary';
+      button.textContent = _.startCase(tag);
+      button.setAttribute('aria-pressed', 'false');
+
+      button.addEventListener('click', () => {
+        const isSelected = !selected.has(tag);
+        if (selected)
+          selected.add(tag);
+        else
+          selected.delete(tag);
+        button.setAttribute('aria-pressed', String(isSelected));
       });
-      label.append(box, ' ' + tag + ' ');
-      controls.appendChild(label);
+
+      controls.appendChild(button);
     });
 
     function render() {
