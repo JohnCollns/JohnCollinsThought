@@ -44,6 +44,11 @@ body {
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);  // optional subtle edge
 }
 
+.tag-filter__count {
+  margin-top: 0.3rem;
+  margin-bottom: 0.2rem;
+}
+
 // *********************** Litera ***********************
 // Taken from bootstrap theme Litera - https://bootswatch.com/litera/
 // Then further customised. 

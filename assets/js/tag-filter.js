@@ -10,6 +10,7 @@
   async function init(root) {
     const posts = await (await fetch(root.dataset.index)).json();
     const controls = root.querySelector('.tag-filter__controls');
+    const count = root.querySelector('.tag-filter__count');
     const results = root.querySelector('.tag-filter__results');
     const selected = new Set();
 
@@ -79,8 +80,7 @@
       );
       matches.sort((a, b) => b.date.localeCompare(a.date));
 
-      // TODO: 
-      // - Display number of items
+      count.textContent = "Number of articles matching query: " + matches.length;
 
       results.replaceChildren(...matches.map(p => {
         const li = document.createElement('li');
