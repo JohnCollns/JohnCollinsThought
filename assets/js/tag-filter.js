@@ -33,14 +33,21 @@
       button.className = 'btn btn-primary';
       button.textContent = _.startCase(tag);
       button.setAttribute('aria-pressed', 'false');
+      button.activatable = true;
 
       button.addEventListener('click', () => {
         const isSelected = !selected.has(tag);
-        if (selected)
+        if (isSelected) {
           selected.add(tag);
-        else
+        } else {
           selected.delete(tag);
+        }
         button.setAttribute('aria-pressed', String(isSelected));
+
+        button.checked = isSelected;
+        button.setAttribute('checked', String(isSelected));
+        // button.className = isSelected ? 'btn btn-outline-primary' : 'btn btn-primary';
+        render();
       });
 
       controls.appendChild(button);
