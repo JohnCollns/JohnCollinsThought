@@ -2,11 +2,13 @@
 
 <div class="article-display-body">
    <div class="article-display-square">
-      <img class="article-display-img" src="{{ include.thumbnail }}" data-src="thumbnail" class="article-display-mask">
+      <a href="{{ inlcude.url | relative_url }}" data-href="url" target="_">
+      <img class="article-display-img" src="{{ include.thumbnail | relative_url }}" data-src="thumbnail" class="article-display-mask">
       <div class="article-display-h1" data-text="title">{{ include.title }}</div>
          <p class="article-display-p" data-text="excerpt">{{ include.excerpt | strip_html }}</p>
          
-      <div><a href="{{ inlcude.url | relative_url }}" data-href="url" target="_" class="article-display-button">Read More</a></div>
+      <!-- <div><a href="{{ inlcude.url | relative_url }}" data-href="url" target="_" class="article-display-button">Read More</a></div> -->
+      </a>
    </div>
 </div>
 
