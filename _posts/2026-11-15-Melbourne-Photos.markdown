@@ -3,8 +3,9 @@ layout: post
 # categories: photography
 tags: [photography, melbourne, australia]
 # tags: photography
+thumbnail: '/assets/images/Melb-2026-11-13/IMG_8669-1.jpg'
 ---
-Here are my best photos from Melbourne
+Here are my best photos from Melbourne. 
 
 ![tower1]({{ '/assets/images/Melb-2026-11-13/IMG_8608-1.jpg' | relative_url }})
 
