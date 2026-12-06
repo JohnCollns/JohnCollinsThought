@@ -1,4 +1,6 @@
-// import { startCase } from 'lodash';
+import { createArticleDisplay, createArticleDisplayContainer } from '../../assets/js/article-display.js';
+// import { createArticleDisplay, createArticleDisplayContainer } from {{ '/assets/js/article-display.js' | relative_url }};
+
 (function () {
   if (window.__tagFilterLoaded) return; // safe if the include is used twice
   window.__tagFilterLoaded = true;
@@ -72,6 +74,8 @@
         if (!selected.has(tag))
           testSelection.delete(tag);
       });
+
+      // TODO: Sort tags such that greyed out options sit at the right hand side. Can order tags by num associated articles. 
     }
 
     function render() {
@@ -82,14 +86,28 @@
 
       count.textContent = "Number of articles matching query: " + matches.length;
 
-      results.replaceChildren(...matches.map(p => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = p.url;
-        a.textContent = p.title;
-        li.append(a, ` (${p.date})`);
-        return li;
-      }));
+      const container = createArticleDisplayContainer();
+      container.append(...matches.map(p => createArticleDisplay({
+        title: p.title,
+        description: p.description,
+        thumbnail: p.thumbnail,
+        url: p.url,
+        date: p.date
+      })));
+
+      results.replaceChildren(container);
+
+      // console.log("Article[1]: " + typeof(matches[1]) + " - " + matches[1].title + " - " + matches[1].description + " - " + matches[1].thumbnail + " - " + matches[1].url + " - " + matches[1].date + " - " + matches[1].tags);
+
+      // Old, list elements version. 
+      // results.replaceChildren(...matches.map(p => {
+      //   const li = document.createElement('li');
+      //   const a = document.createElement('a');
+      //   a.href = p.url;
+      //   a.textContent = p.title;
+      //   li.append(a, ` (${p.date})`);
+      //   return li;
+      // }));
     }
 
     render();

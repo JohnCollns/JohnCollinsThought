@@ -4,12 +4,12 @@
       <img class="article-display-img" src="{{ include.thumbnail | relative_url }}" data-src="thumbnail" class="article-display-mask">
       <div class="article-display-h1" data-text="title">{{ include.title }}</div>
          <p class="article-display-p" data-text="description">{{ include.description | strip_html }}</p>
-         <a href="{{ include.url | relative_url }}"><span class="clickable-span"></span></a>
+         <a href="{{ include.url | relative_url }}" data-href="url"><span class="clickable-span"></span></a>
    </div>
 </div>
 
 <!--
-// TODO - Decide what I want to do with the button: remove it, make it just more text, make it the same style as other buttons
+// TODO - Add the date to the display. Perhaps as a bottom row of text, or beside/below the title. 
 
 classes:
    article-display-body
