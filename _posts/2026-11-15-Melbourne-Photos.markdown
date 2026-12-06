@@ -4,6 +4,7 @@ layout: post
 tags: [photography, melbourne, australia]
 # tags: photography
 thumbnail: '/assets/images/Melb-2026-11-13/IMG_8669-1.jpg'
+description: "Set of photos captured in Melbourne in October 2026"
 ---
 Here are my best photos from Melbourne. 
 

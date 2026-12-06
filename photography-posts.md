@@ -1,17 +1,19 @@
 ---
 layout: page
 title: Photography
+wide: true
 ---
 {% assign photography_posts = site.posts | where_exp:"item", "item.tags contains 'photography'" %}
+{% include article-display-container.html %}
 {% for post in photography_posts %}
     {% include article-display.html 
         title=post.title 
-        excerpt=post.excerpt 
+        description=post.description 
         url=post.url
         thumbnail=post.thumbnail
-        %}
-- [{{ post.title }}]({{ post.url | relative_url }}) - {{ post.excerpt }}
+    %}
 {% endfor %}
+{% include article-display-container-end.html %}
 
 <br>
 *TODO*

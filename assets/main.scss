@@ -4,7 +4,9 @@
 // Override Minima variables BEFORE the import
 // $brand-color: #d9534f;
 // $base-font-family: "Georgia", serif;
-$content-width: 950px;
+$content-width-reading: 950px;
+$content-width-wide: 1450px;
+$content-width: $content-width-reading;
 
 // My style defined variables
 $inside-bg-colour: #ffffff;
@@ -28,6 +30,41 @@ $outside-bg-colour: #f0f0f0;
 @import "minima";
 
 // Custom CSS goes AFTER the import
+
+// Override Minima's wrapper so I can do two content widths
+.wrapper {
+  max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit} * 2));
+  max-width:         calc(#{$content-width} - (#{$spacing-unit} * 2));
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: $spacing-unit;
+  padding-left: $spacing-unit;
+  @extend %clearfix;
+
+  @include media-query($on-laptop) {
+    max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit}));
+    max-width:         calc(#{$content-width} - (#{$spacing-unit}));
+    padding-right: $spacing-unit / 2;
+    padding-left: $spacing-unit / 2;
+  }
+}
+.wrapper--wide {
+  max-width: -webkit-calc(#{$content-width-wide} - (#{$spacing-unit} * 2));
+  max-width:         calc(#{$content-width-wide} - (#{$spacing-unit} * 2));
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: $spacing-unit;
+  padding-left: $spacing-unit;
+  @extend %clearfix;
+
+  @include media-query($on-laptop) {
+    max-width: -webkit-calc(#{$content-width-wide} - (#{$spacing-unit}));
+    max-width:         calc(#{$content-width-wide} - (#{$spacing-unit}));
+    padding-right: $spacing-unit / 2;
+    padding-left: $spacing-unit / 2;
+  }
+}
+
 .site-header {
   border-top: 5px solid $brand-color;
 }
@@ -38,6 +75,13 @@ body {
 
 .page-frame {
   max-width: $content-width;
+  margin: 0 auto;
+  background-color: $inside-bg-colour;   // the centre strip colour
+  min-height: 100vh;           // strip runs full height even on short pages
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);  // optional subtle edge
+}
+.page-frame--wide {
+  max-width: $content-width-wide;
   margin: 0 auto;
   background-color: $inside-bg-colour;   // the centre strip colour
   min-height: 100vh;           // strip runs full height even on short pages
@@ -54,24 +98,28 @@ body {
 // Should change the font. 
 @import url('https://fonts.googleapis.com/css?family=Merriweather|Open+Sans');  // TODO: Replace with fonts I'm already using
 
-$article-display-width: 460px;
+$article-display-width: 440px;
 $article-display-height: 430px;
 $article-display-image-height: 220px;
 
 .article-display-body{
   display: flex;
   justify-content: center;
-  padding: 80px;
 }
 
-// .article-display-body:hover {
-//     -webkit-transform: translate(20px, -10px);
-//     -ms-transform: translate(10px, -10px);
-//     transform: translate(10px, -10px);
-//     -webkit-box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-//     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-//      }
-
+.article-display-container{
+  // max-width: $content-width;
+  // width: $content-width;
+  justify-content: center;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  //grid-template-columns: 1fr fit-content(20%);
+  padding: 10px;
+}
+.article-display-container div{
+  // padding: 10px;
+  overflow: hidden;
+}
 
 .article-display-square{
   width: $article-display-width;
@@ -82,6 +130,7 @@ $article-display-image-height: 220px;
   -webkit-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease; 
+  margin: 3px
 }
 
 .article-display-mask{
@@ -90,10 +139,6 @@ $article-display-image-height: 220px;
   position: absolute;
   width: $article-display-width;
 }
-
-// .article-display-img{
-//   width: 460px;
-//   }
 
 .article-display-h1{
   margin: auto;
