@@ -3,6 +3,12 @@
    <div class="article-display-square">
       <img class="article-display-img" src="{{ include.thumbnail | relative_url }}" data-src="thumbnail" class="article-display-mask">
       <div class="article-display-h1" data-text="title">{{ include.title }}</div>
+         <time class="article-display-dt" itemprop="datePublished" data-date="date"
+            {%- if include.date %} datetime="{{ include.date | date_to_xmlschema }}"{% else %} hidden{% endif -%}>
+            {%- if include.date -%}
+            {{ include.date | date: date_format }}
+            {%- endif -%}
+         </time>
          <p class="article-display-p" data-text="description">{{ include.description | strip_html }}</p>
          <a href="{{ include.url | relative_url }}" data-href="url"><span class="clickable-span"></span></a>
    </div>
@@ -15,6 +21,7 @@ classes:
    article-display-body
    article-display-square
    article-display-h1
+   article-display-dt
    article-display-button
    article-display-mask
    article-display-p
@@ -25,6 +32,12 @@ data:
    title
    description
    url
+   date
+
+<time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+   {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+   {{ page.date | date: date_format }}
+</time>
 
 Demo data: 
    image: https://images.unsplash.com/photo-1504610926078-a1611febcad3?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=e1c8fe0c9197d66232511525bfd1cc82&auto=format&fit=crop&w=1100&q=80

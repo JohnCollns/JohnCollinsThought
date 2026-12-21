@@ -130,6 +130,7 @@ $article-display-image-height: 220px;
   grid-template-columns: auto auto auto;
   //grid-template-columns: 1fr fit-content(20%);
   padding: 10px;
+  gap: 5px;
 }
 .article-display-container div{
   // padding: 10px;
@@ -161,17 +162,27 @@ $article-display-image-height: 220px;
   margin-top: 240px;
   padding-left: 30px;
   
-  font-family: 'Merriweather', serif;
+  font-family: 'Merriweather', serif; // TODO: Change to fit with ones I'm using elsewhere. 
   font-size: 24px;
+  margin-bottom: -11px;
 }
 .article-display-p{
- text-align: justify; 
- padding-left: 30px;
- padding-right: 30px;
- font-family: 'Open Sans', sans-serif;  // TODO: Change font to fit with ones I'm using elsewhere
- font-size: 16px;
- color: #444546;
- line-height: 18px;
+  text-align: justify; 
+  padding-left: 30px;
+  padding-right: 30px;
+  font-family: 'Open Sans', sans-serif;  // TODO: Change font to fit with ones I'm using elsewhere
+  font-size: 16px;
+  color: #444546;
+  line-height: 18px;
+  margin-top: 3px;
+}
+
+.article-display-dt {
+  margin: auto;
+  text-align: left;
+  padding-left: 30px;
+  font-size: 14px;
+  color: #828282;
 }
 
 // TODO - Decide what I want to do with this button: remove it, make it just more text, make it the same style as other buttons

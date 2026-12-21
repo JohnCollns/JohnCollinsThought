@@ -11,6 +11,7 @@ wide: true
         description=post.description 
         url=post.url
         thumbnail=post.thumbnail
+        date=post.date
     %}
 {% endfor %}
 {% include article-display-container-end.html %}
