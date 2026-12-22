@@ -15,7 +15,19 @@ import { createArticleDisplay, createArticleDisplayContainer } from '../../asset
     const count = root.querySelector('.tag-filter__count');
     const results = root.querySelector('.tag-filter__results');
     const selected = new Set();
+    
+    const params = new URLSearchParams(window.location.search);
+    const preselectedTag = params.get('preselection');
+    if (preselectedTag)
+      selected.add(preselectedTag);
 
+    // DEBUG
+    console.log("Params: " + params);
+    console.log("Preselection: " + preselectedTag);
+  
+    // TODO: Make the button have the highlight circle active when preselected
+    // TODO: When a preselection is active, grey out unviable tags
+    
     const tagCounts = new Map();
     for (const tag of posts.flatMap(p => p.tags || [])) {
       tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
@@ -28,6 +40,7 @@ import { createArticleDisplay, createArticleDisplayContainer } from '../../asset
 
     sortedTags.forEach(([tag, count]) => {
       const button = document.createElement('button');
+      // const isPreselected = preselectedTag == tag;
       button.type = 'button';
       button.className = 'btn btn-primary';
       button.textContent = count + " " + _.startCase(tag);  // eg "2 Australia" - Not amazing formatting, may want to rethink later. 

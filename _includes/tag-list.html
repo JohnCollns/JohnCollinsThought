@@ -1,0 +1,11 @@
+
+
+<!-- 
+ List all tags on this page, in a row, as buttons that look the same as in tag-filter. 
+ Clicking on a button goes to /JohnCollinsThought/tags/?preselection=x
+  -->
+<script>
+  window.pageTags = {{ page.tags | jsonify }};
+</script>
+<div class="tag-list__controls"></div>
+<script type="module" src="{{ '/assets/js/tag-list.js' | relative_url }}" defer></script>
