@@ -254,6 +254,7 @@ $article-display-image-height: 220px;
   color: var(--bs-btn-hover-color);
   background-color: var(--bs-btn-hover-bg);
   border-color: var(--bs-btn-hover-border-color);
+  text-decoration: none;
 }
 .btn-check + .btn:hover {
   color: var(--bs-btn-color);

@@ -24,9 +24,6 @@ import { createArticleDisplay, createArticleDisplayContainer } from '../../asset
     // DEBUG
     console.log("Params: " + params);
     console.log("Preselection: " + preselectedTag);
-  
-    // TODO: Make the button have the highlight circle active when preselected
-    // TODO: When a preselection is active, grey out unviable tags
     
     const tagCounts = new Map();
     for (const tag of posts.flatMap(p => p.tags || [])) {
@@ -40,11 +37,11 @@ import { createArticleDisplay, createArticleDisplayContainer } from '../../asset
 
     sortedTags.forEach(([tag, count]) => {
       const button = document.createElement('button');
-      // const isPreselected = preselectedTag == tag;
+      const isPreselected = preselectedTag == tag;
       button.type = 'button';
       button.className = 'btn btn-primary';
       button.textContent = count + " " + _.startCase(tag);  // eg "2 Australia" - Not amazing formatting, may want to rethink later. 
-      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', isPreselected);
       button.activatable = true;
       tagButtonMap.set(tag, button);
 
@@ -57,10 +54,6 @@ import { createArticleDisplay, createArticleDisplayContainer } from '../../asset
         }
         button.setAttribute('aria-pressed', String(isSelected));
 
-        // button.checked = isSelected;
-        // button.setAttribute('checked', String(isSelected));
-        // button.check
-        // button.className = isSelected ? 'btn btn-outline-primary' : 'btn btn-primary';
         calculateViableTags();
         render();
       });
@@ -109,20 +102,9 @@ import { createArticleDisplay, createArticleDisplayContainer } from '../../asset
       })));
 
       results.replaceChildren(container);
-
-      // console.log("Article[1]: " + typeof(matches[1]) + " - " + matches[1].title + " - " + matches[1].description + " - " + matches[1].thumbnail + " - " + matches[1].url + " - " + matches[1].date + " - " + matches[1].tags);
-
-      // Old, list elements version. 
-      // results.replaceChildren(...matches.map(p => {
-      //   const li = document.createElement('li');
-      //   const a = document.createElement('a');
-      //   a.href = p.url;
-      //   a.textContent = p.title;
-      //   li.append(a, ` (${p.date})`);
-      //   return li;
-      // }));
     }
 
+    calculateViableTags();
     render();
   }
 })();

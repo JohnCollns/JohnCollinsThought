@@ -12,21 +12,13 @@
     const postTags = window.pageTags || [];
 
     postTags.forEach((tag) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn btn-primary';
-      button.textContent = _.startCase(tag);
-      button.setAttribute('aria-pressed', 'false');
-
-      button.addEventListener("click", function() {
-        console.log("window.location: " + window.location);
-        console.log("window.location.origin: " + window.location.origin);
-        const url = new URL('/JohnCollinsThought/tags/', window.location.origin);
-        url.searchParams.set('preselection', tag);
-        window.location.href = url.href;
-        // window.open(x + "/tags/?preselection=" + tag);   // something like this instead to open in new tab. 
-      });
-      controls.appendChild(button);
+      const link = document.createElement('a');
+      link.textContent = _.startCase(tag);
+      link.className = 'btn btn-primary';   // see if this works. 
+      const url = new URL('/JohnCollinsThought/tags/', window.location.origin);
+      url.searchParams.set('preselection', tag);
+      link.href = url.href;
+      controls.appendChild(link);
     });
 
   };
