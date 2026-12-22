@@ -204,6 +204,11 @@ $article-display-image-height: 220px;
 }
 // *********************** Blog-card ***********************
 
+.tag-list__controls {
+  margin-top: -12px;
+  margin-bottom: -10px;
+}
+
 // *********************** Litera ***********************
 // Taken from bootstrap theme Litera - https://bootswatch.com/litera/
 // Then further customised. 

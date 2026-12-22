@@ -37,12 +37,10 @@ import { createArticleDisplay, createArticleDisplayContainer } from '../../asset
 
     sortedTags.forEach(([tag, count]) => {
       const button = document.createElement('button');
-      const isPreselected = preselectedTag == tag;
       button.type = 'button';
       button.className = 'btn btn-primary';
       button.textContent = count + " " + _.startCase(tag);  // eg "2 Australia" - Not amazing formatting, may want to rethink later. 
-      button.setAttribute('aria-pressed', isPreselected);
-      button.activatable = true;
+      button.setAttribute('aria-pressed', preselectedTag == tag);
       tagButtonMap.set(tag, button);
 
       button.addEventListener('click', () => {
