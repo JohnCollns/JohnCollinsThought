@@ -31,6 +31,16 @@ $outside-bg-colour: #f0f0f0;
 
 // Custom CSS goes AFTER the import
 
+.post-image-float {
+  float: left;
+  margin: 10px 15px 0 0; // top right bottom left
+}
+
+.tag-list__controls {
+  margin-top: -12px;
+  margin-bottom: -10px;
+}
+
 // Override Minima's wrapper so I can do two content widths
 .wrapper {
   max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit} * 2));
@@ -204,10 +214,6 @@ $article-display-image-height: 220px;
 }
 // *********************** Blog-card ***********************
 
-.tag-list__controls {
-  margin-top: -12px;
-  margin-bottom: -10px;
-}
 
 // *********************** Litera ***********************
 // Taken from bootstrap theme Litera - https://bootswatch.com/litera/

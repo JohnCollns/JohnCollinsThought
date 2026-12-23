@@ -1,18 +1,36 @@
 ---
-layout: page
+layout: page-with-inline-image
 title: About
 permalink: /about/
+inline-image: /assets/images/profile-JohnC.png
+inline-image-alt: "Portrait photograph"
+inline-image-width: 360px;
 ---
 
-This is the base Jekyll theme. You can find out more info about customizing your Jekyll theme, as well as basic Jekyll usage documentation at [jekyllrb.com](https://jekyllrb.com/)
+# About me
+Hi, I'm John Collins, \
+Raised in Tasmania, I have been living in Sydney for the majority of my adult life. 
 
-You can find the source code for Minima at GitHub:
-[jekyll][jekyll-organization] /
-[minima](https://github.com/jekyll/minima)
+Professionally, I am an engineer at [empty vessel](https://emptyvessel.io/) at work on our first title, [Defect](https://store.steampowered.com/app/2470010/DEFECT/). 
+I've been on this project for three years, making me the longest serving engineer at the company. My main roles are gameplay programming, system design and optimisation. We are a great team and I am looking forward for you to be able to see the game when it releases! 
 
-You can find the source code for Jekyll at GitHub:
-[jekyll][jekyll-organization] /
-[jekyll](https://github.com/jekyll/jekyll)
+In 2023 I completed my Bachelor of Computer Science (Honours) with first-class honours from the University of Technology Sydney.
+The focus of my study was on theoretical computer science, and game design and programming. \
+My honours thesis was on creating a new real-time soft-shadowing algorithm, with ordered dithering rendering. You can read more about it [here (TODO)]()
 
+I am interested in game design, programming and computer science, photography, cinema, linguistics (Français B2), literature, music, history, theory and philosophy. 
 
-[jekyll-organization]: https://github.com/jekyll
+# About this Website
+For a long time I've been practising photography and writing, but letting my works sit in silence on my drives. \
+This site challenges me to be an honest creative and put my work out in the public view. \
+The aim is to create a place to share my creative work, more than my technical work. I will post my games here, and maybe some technical articles, but the focus is on photography and creative (though not typically narrative) writing. 
+
+# Credits
+This website was made using [Jekyll](https://jekyllrb.com/), 
+it's theme is built upon [Minima](https://github.com/jekyll/minima/tree/2.5-stable). 
+
+The tag buttons were taken from Bootstrap's [Litera theme by Thomas Park](https://bootswatch.com/litera/). 
+
+The article display blog cards are based on [this template by Lahesh](https://codepen.io/laheshk/pen/MQqzWo). 
+
+All photos are my own unless otherwise specified. 
