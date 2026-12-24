@@ -60,6 +60,26 @@ $outside-bg-colour: #f0f0f0;
   // cursor: zoom-out;
 }
 
+/*
+Source - https://stackoverflow.com/a/67816263
+Posted by A Haworth
+Retrieved 2026-12-24, License - CC BY-SA 4.0
+*/
+#fullpage {
+  display: none;
+  // position: absolute;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: contain;
+  background-repeat: no-repeat no-repeat;
+  background-position: center center;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
 // Override Minima's wrapper so I can do two content widths
 .wrapper {
   max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit} * 2));

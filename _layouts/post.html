@@ -16,9 +16,10 @@ layout: default
       {% include tag-list.html %}
   </header>
 
-  <div class="post-content e-content" itemprop="articleBody">
+  <div class="post-content e-content" itemprop="articleBody" onload="getPics()">
     {{ content }}
   </div>
+  <div id="fullpage" onclick="this.style.display='none';"></div>
 
   {%- if site.disqus.shortname -%}
     {%- include disqus_comments.html -%}
@@ -26,3 +27,4 @@ layout: default
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+<script type="module" src="{{ '/assets/js/fullscreen-viewer.js' | relative_url }}" defer></script>

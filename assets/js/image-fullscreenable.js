@@ -20,6 +20,8 @@
     //   link.href = url.href;
     //   controls.appendChild(link);
     // });
+    
+    return;
 
     var src = root.getAttribute('src');
     root.setAttribute('isFullscreen', false);
