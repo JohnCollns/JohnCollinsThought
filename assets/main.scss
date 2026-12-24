@@ -46,18 +46,7 @@ $outside-bg-colour: #f0f0f0;
   margin-left: auto;
   margin-right: auto;
   // max-height: 80cap;
-}
-
-.image-fullscreened {
-  // backgroundSize: 'contain',
-  background-size: contain;
-  width:auto; 
-  height:100%; 
-  position:fixed;
-  z-index:10000;
-  top:0;
-  left:0;
-  // cursor: zoom-out;
+  cursor: zoom-in;
 }
 
 /*
@@ -67,7 +56,6 @@ Retrieved 2026-12-24, License - CC BY-SA 4.0
 */
 #fullpage {
   display: none;
-  // position: absolute;
   position: fixed;
   z-index: 9999;
   top: 0;
@@ -78,6 +66,7 @@ Retrieved 2026-12-24, License - CC BY-SA 4.0
   background-repeat: no-repeat no-repeat;
   background-position: center center;
   background-color: rgba(0, 0, 0, 0.75);
+  cursor: zoom-out;
 }
 
 // Override Minima's wrapper so I can do two content widths
