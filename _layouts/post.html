@@ -19,7 +19,7 @@ layout: default
   <div class="post-content e-content" itemprop="articleBody" onload="getPics()">
     {{ content }}
   </div>
-  <div id="fullpage" onclick="this.style.display='none';"></div>
+  <div id="fullpage"></div>
 
   {%- if site.disqus.shortname -%}
     {%- include disqus_comments.html -%}

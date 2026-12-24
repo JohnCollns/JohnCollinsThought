@@ -25,6 +25,10 @@ Write some more about how the CBD is more compact and thus easier to photograph 
     alt='tower'
 %}
 
+{% include image-fullscreenable.html 
+    image='/assets/images/Melb-2026-11-13/IMG_8653.jpg'
+%}
+
 ## City at Night
 
 ![nighttime cityscape total]({{ '/assets/images/Melb-2026-11-13/IMG_8669.jpg' | relative_url }})
