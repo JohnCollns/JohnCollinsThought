@@ -1,0 +1,14 @@
+<img class="image-fullscreenable" src="{{ include.image | relative_url }}" data-src="image" height="{{ include.height }}" data-height="height" alt="{{ include.alt }}">
+<script type="module" src="{{ '/assets/js/image-fullscreenable.js' | relative_url }}" defer></script>
+
+{% comment %}
+<!-- 
+Example usage:
+
+{% include image-fullscreenable.html 
+    image='/assets/images/Melb-2026-11-13/IMG_8608.jpg'
+    height='850px'
+    alt='tower'
+%}
+-->
+{% endcomment %}

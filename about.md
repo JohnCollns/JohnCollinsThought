@@ -25,6 +25,8 @@ For a long time I've been practising photography and writing, but letting my wor
 This site challenges me to be an honest creative and put my work out in the public view. \
 The aim is to create a place to share my creative work, more than my technical work. I will post my games here, and maybe some technical articles, but the focus is on photography and creative (though not typically narrative) writing. 
 
+Since this websites covers varied themes and medias, you can use [Browse by tag]({% link browse-tags-demo.md %}) to create queries and find articles and posts that may interest you. Please try it out! 
+
 # Credits
 This website was made using [Jekyll](https://jekyllrb.com/), 
 it's theme is built upon [Minima](https://github.com/jekyll/minima/tree/2.5-stable). 
