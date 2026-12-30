@@ -31,6 +31,10 @@ $outside-bg-colour: #f0f0f0;
 
 // Custom CSS goes AFTER the import
 
+// @function addPx($a, $b) {
+
+// }
+
 .post-image-float {
   float: left;
   margin: 10px 15px 0 0; // top right bottom left
@@ -151,8 +155,13 @@ body {
 @import url('https://fonts.googleapis.com/css?family=Merriweather|Open+Sans');  // TODO: Replace with fonts I'm already using
 
 $article-display-width: 440px;
-$article-display-height: 430px;
-$article-display-image-height: 220px;
+$article-title-padding: 10px;
+$article-display-text-height: 175px + $article-title-padding;
+
+$article-display-image-height-3x2:  $article-display-width * 0.666667;  // this is really quite tall. 
+$article-display-image-height-16x9: $article-display-width * 0.5625;    // This is good, but could go even narrower. 
+$article-display-image-height: $article-display-image-height-16x9;
+$article-display-total-height: $article-display-text-height + $article-display-image-height;
 
 .article-display-body{
   display: flex;
@@ -161,23 +170,19 @@ $article-display-image-height: 220px;
 }
 
 .article-display-container{
-  // max-width: $content-width;
-  // width: $content-width;
   justify-content: center;
   display: grid;
   grid-template-columns: auto auto auto;
-  //grid-template-columns: 1fr fit-content(20%);
   padding: 10px;
   gap: 5px;
 }
 .article-display-container div{
-  // padding: 10px;
   overflow: hidden;
 }
 
 .article-display-square{
   width: $article-display-width;
-	height: $article-display-height;
+  height: $article-display-total-height;
 	background: white;
   border-radius: 4px;
   box-shadow: 0px 20px 50px #D9DBDF;
@@ -197,7 +202,7 @@ $article-display-image-height: 220px;
 .article-display-h1{
   margin: auto;
   text-align: left;
-  margin-top: 240px;
+  margin-top: $article-display-image-height + $article-title-padding;
   padding-left: 30px;
   
   font-family: 'Merriweather', serif; // TODO: Change to fit with ones I'm using elsewhere. 

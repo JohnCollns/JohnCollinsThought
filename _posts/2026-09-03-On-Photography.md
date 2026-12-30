@@ -1,7 +1,7 @@
 ---
 layout: post
 tags: [writing, photography, sydney, australia]
-thumbnail: '/assets/images/On-Photography/temp-on-photog.jpg'
+thumbnail: '/assets/images/On-Photography/on-photog-16x9.jpg'
 description: "Thoughts and reflections on how photography changes one's view of the world"
 wide: false
 ---
