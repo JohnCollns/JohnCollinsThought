@@ -35,6 +35,4 @@ The tag buttons were taken from Bootstrap's [Litera theme by Thomas Park](https:
 
 The article display blog cards are based on [this template by Lahesh](https://codepen.io/laheshk/pen/MQqzWo). 
 
-[Fullscreen image viewer by A. Haworth](https://stackoverflow.com/a/67816263) - not really. Give credit but I built the most interesting part of it. 
-
 All photos are my own unless otherwise specified. 
