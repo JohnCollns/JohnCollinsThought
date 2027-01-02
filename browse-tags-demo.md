@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Browse by tag
+title: Browse by Tag
 permalink: /tags/
 wide: true
 ---

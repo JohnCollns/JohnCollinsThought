@@ -1,0 +1,36 @@
+{% comment %}
+All posts of a desired tag, or none, listed, separated by year, in chronological
+How am I going to get the relevant years? 
+{% endcomment %}
+
+{% assign relevant_posts = site.posts %}
+{% if include.tag != "" %}
+    {% assign relevant_posts = site.posts | where_exp:"item", "item.tags contains include.tag" %}
+{% endif %}
+
+{% assign relevant_years = "" | split: ',' %}
+{% for post in relevant_posts %}
+    {% assign year = post.date | date: "%Y" %}
+    {% if relevant_years contains year %}
+    {% else %}
+        {% assign relevant_years = relevant_years | push: year %}
+    {% endif %}
+{% endfor %}
+
+{% for year in relevant_years %}
+<h3>{{ year }}</h3>
+    {% include article-display-container.html %}
+    {% for post in relevant_posts %}
+        {% assign post_year = post.date | date: "%Y" %}
+        {% if year == post_year %}
+            {% include article-display.html 
+                title=post.title 
+                description=post.description 
+                url=post.url
+                thumbnail=post.thumbnail
+                date=post.date
+            %}
+        {% endif %}
+    {% endfor %}
+    {% include article-display-container-end.html %}
+{% endfor %}
