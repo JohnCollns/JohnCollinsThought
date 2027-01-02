@@ -1,8 +1,9 @@
 ---
 layout: post
 title: "Has FromSoftware Given Up On The Overworld?"
-# categories: Game Design
+thumbnail: '/assets/images/standalone-thumbnails/HasFromSoftGivenUp.jpg'
 tags: [writing, game design, criticism]
+description: Thoughts on the changing role, form, and centrality of the overworld in FromSoft's games
 ---
 Recently I started playing FromSoft’s most recent title, Armored Core VI. Playing its opening hours reinforced an observation about a change in FromSoft’s game design that I first noticed in Elden Ring, and then seemed exacerbated in Shadow of the Erdtree. Namely, their overworlds (or anything that’s not a dungeon or a boss fight) have become completely trivial and uninteresting, in stark contrast to the Dark Souls series.
 
